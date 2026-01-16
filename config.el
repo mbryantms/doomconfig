@@ -24,6 +24,7 @@
 ;; accept. For example:
 ;;
 (setq doom-font (font-spec :family "NotoSansMono" :size 14))
+
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -33,7 +34,7 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-moonlight)
+(setq doom-theme 'doom-gruvbox)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
@@ -597,7 +598,7 @@ Opens a buffer with clickable meeting links."
               ("gd" "Delegated" tags-todo "+delegated")
 
               ;; === WEEKLY REVIEW ===
-              ("W" "Weekly Review"
+              ("w" "Weekly Review"
                ((agenda "" ((org-agenda-span 7)
                             (org-agenda-start-on-weekday 1)))
                 (todo "WAITING" ((org-agenda-overriding-header "Waiting For")))
@@ -860,9 +861,9 @@ Opens a buffer with clickable meeting links."
 
 (map! :leader
       (:prefix ("n" . "notes")
-       (:prefix ("w" . "web")
-        :desc "Capture URL from clipboard" "c" #'my/capture-url-from-clipboard
-        :desc "Browse web archives"        "o" (cmd! (doom-project-browse (expand-file-name "web-archive/" org-roam-directory))))))
+               (:prefix ("w" . "web")
+                :desc "Capture URL from clipboard" "c" #'my/capture-url-from-clipboard
+                :desc "Browse web archives"        "o" (cmd! (doom-project-browse (expand-file-name "web-archive/" org-roam-directory))))))
 
 ;;; --- Theme tweaks for org ---
 (custom-set-faces!
@@ -870,4 +871,3 @@ Opens a buffer with clickable meeting links."
   '(org-level-2 :height 1.2 :weight bold)
   '(org-level-3 :height 1.1 :weight bold)
   '(org-document-title :height 1.5 :weight bold))
-
